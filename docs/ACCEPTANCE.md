@@ -3,7 +3,7 @@
 | 验收项 | 实现/证据 |
 |---|---|
 | 0) 投标与交付带可运行成果（源码仓库 + 启动说明） | 本公开仓库；README 提供 Docker 与原生启动步骤；`backend` + `frontend` 可运行。 |
-| 1) 一条命令启动 H5 + mock 服务，走完渠道入口 → 同意 → 7 项报名 → 政策问答 → 选站点 → 预约 → 结果页 | `docker compose up --build`（H5 <http://localhost:5173>）。E2E `flow.spec.js` 覆盖完整链路。 |
+| 1) 一条命令启动 H5 + mock 服务，走完渠道入口 → 同意 → 7 项报名 → 政策问答 → 选站点 → 预约 → 结果页 | `docker compose up --build`（H5 <http://localhost:5173>）；GitHub Actions `docker-compose-smoke` 在干净 Ubuntu runner 上执行成功。E2E `flow.spec.js` 覆盖完整链路。 |
 | 2) 不勾选同意不能开始；不同意有电话出口；同意版本/时间回传 | `ConsentScreen` 中按钮在勾选前 `disabled`；`tel:` 电话出口；`POST /consent` 返回并保存 `version`/`accepted_at`。E2E 断言初始按钮禁用。 |
 | 3) AI 身份标识每屏可见 | `Header` 固定渲染“本服务由 AI 提供 · 可随时转人工”，覆盖 consent/chat/result/profile；E2E 断言。 |
 | 4) 个人信息自助四项功能；撤回授权后清空本地缓存与会话 | `ProfileScreen`：查看、更正（PATCH）、下载 JSON、撤回并删除（DELETE + 重置 App 状态/localStorage）；另有联系人工。`flow.spec.js` 覆盖查看/更正/下载/撤回。 |

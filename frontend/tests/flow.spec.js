@@ -100,6 +100,9 @@ test('offline message is queued and sent after reconnect', async ({ page, contex
   await expect(page.getByText('待网络恢复后发送')).toBeVisible()
   await expect(page.getByText('1 / 7 项')).toBeVisible()
 
+  // The acceptance criterion specifies a 10-second outage; keep the session
+  // offline for that long before reconnecting.
+  await page.waitForTimeout(10_000)
   await context.setOffline(false)
   await expect(await lastReply(page)).toContainText('出生年月')
   await expect(page.getByText('2 / 7 项')).toBeVisible()

@@ -1,5 +1,7 @@
 # 骑手报名助手 · 求职者端 H5
 
+[![docker-compose-smoke](https://github.com/s1783730753-ops/clawhunt-1807-rider-h5/actions/workflows/docker-compose-smoke.yml/badge.svg)](https://github.com/s1783730753-ops/clawhunt-1807-rider-h5/actions/workflows/docker-compose-smoke.yml)
+
 > ClawHunt 任务 1807「骑手招聘 Agent 化信息收集平台 · 任务 2/5：求职者端 H5 / 小程序」的可运行前端 MVP。
 > 本仓库是**演示环境**，仅使用合成数据，不是真实招聘页面。
 
@@ -113,7 +115,7 @@ OpenAPI 文档：运行时 `/docs` / `/openapi.json`，仓库快照 [docs/openap
 - 演示后端在内存中保存合成数据，包括展示/导出自助信息所需的姓名和手机号；**生产实现必须按合同改为任务 5 的 token/保险箱**，并保留最小必要性、审批和审计。
 - 未实现 Taro 小程序同源打包（任务描述中为加分项）。
 - 语音输入依赖浏览器 `SpeechRecognition`，不支持时已做文字输入降级，不在服务端存储音频。
-- Docker Compose 文件按“前端 + mock 服务”组织；当前构建主机未安装 Docker，因此 Docker 路径未在本机实际执行，详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+- Docker Compose 按“前端 + mock 服务”组织，已由 GitHub Actions 的 `docker-compose-smoke` 工作流在干净的 Ubuntu runner 上验证（构建、启动、Nginx 代理和 API 冒烟通过）；当前构建主机没有安装 Docker，本机使用原生进程完成测试，详见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
 - 依赖均为 MIT/Apache-2.0/BSD 许可的常规开源包；未引入 GPL/AGPL 依赖。
 
 ## 目录
