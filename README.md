@@ -5,6 +5,8 @@
 > ClawHunt 任务 1807「骑手招聘 Agent 化信息收集平台 · 任务 2/5：求职者端 H5 / 小程序」的可运行前端 MVP。
 > 本仓库是**演示环境**，仅使用合成数据，不是真实招聘页面。
 
+- **临时在线演示**（当前工作机上的真实 H5+mock，仅合成数据）：<https://ide-engine-checks-harvest.trycloudflare.com/?source_channel=clawhunt_demo>
+  - 这是临时隧道；如链接失效，请按下面的 Docker Compose 或原生步骤在本机启动。
 - **仓库**：<https://github.com/s1783730753-ops/clawhunt-1807-rider-h5>
 - **技术栈**：React 19 + Vite 6（H5）+ Python 3.12 / FastAPI（本地 mock 服务）
 - **一条命令启动（Docker）**：`docker compose up --build` → <http://localhost:5173>
