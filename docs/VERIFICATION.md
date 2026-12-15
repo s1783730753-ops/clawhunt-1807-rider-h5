@@ -32,14 +32,15 @@ dist/assets/index-DwNNNdAT.js   250.14 kB │ gzip: 78.02 kB
 ```text
 $ cd frontend
 $ npm run test:e2e
-Running 4 tests using 1 worker
+Running 5 tests using 1 worker
 
-  ok 1 [chromium] › tests\flow.spec.js:24:1 › consent gate, AI badge, full registration and booking flow (2.7s)
-  ok 2 [chromium] › tests\flow.spec.js:59:1 › profile view, edit, export and withdraw/delete (1.0s)
-  ok 3 [chromium] › tests\flow.spec.js:91:1 › offline message is queued and sent after reconnect (872ms)
-  ok 4 [chromium] › tests\responsive.spec.js:38:1 › 375 / 390 / 414 widths and 150% font do not overflow (screenshots) (6.3s)
+  ok 1 [chromium] › tests\api-contract.spec.js:5:1 › mock API exposes the H5-facing contract v1 shapes (233ms)
+  ok 2 [chromium] › tests\flow.spec.js:24:1 › consent gate, AI badge, full registration and booking flow (2.7s)
+  ok 3 [chromium] › tests\flow.spec.js:59:1 › profile view, edit, export and withdraw/delete (1.2s)
+  ok 4 [chromium] › tests\flow.spec.js:91:1 › offline message is queued and sent after reconnect (914ms)
+  ok 5 [chromium] › tests\responsive.spec.js:38:1 › 375 / 390 / 414 widths and 150% font do not overflow (screenshots) (8.1s)
 
-  4 passed (14.2s)
+  5 passed (14.4s)
 ```
 
 Test browser: system Chrome via Playwright `channel: 'chrome'`. The responsive test writes screenshots under `docs/screenshots/` (consent / chat / result for 375, 390 and 414, plus `result-font150-*`).
@@ -56,6 +57,7 @@ Not executed on this host: Docker / Docker Desktop was not installed (`docker` n
 - Offline message queue and automatic resend after reconnect.
 - 375 / 390 / 414 viewport widths and 150% root font size do not create horizontal overflow.
 - AI identity badge remains on every screen.
+- Mock API error bodies use the contract's top-level `{code, message}`; name/phone masks are `王**` / `138****8000`; bookings can be created and cancelled.
 
 ## Known limits
 

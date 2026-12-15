@@ -12,7 +12,7 @@ export async function api(path, { method = 'GET', body, sessionId } = {}) {
     let message = `请求失败（${response.status}）`
     try {
       const payload = await response.json()
-      message = payload?.detail?.message || payload?.detail || message
+      message = payload?.message || payload?.detail?.message || payload?.detail || message
     } catch {
       // keep the generic message
     }

@@ -79,9 +79,12 @@ npm run test:e2e
 - Playwright 默认使用系统 Chrome；本机没有 Chrome 时可以设置 `PW_CHANNEL=msedge`，或安装 Playwright 浏览器并将 `PW_CHANNEL` 设为空。
 - Playwright 会复用已启动的后端/前端服务；如果未启动，会尝试用 `MOCK_API_PYTHON`（或 `.venv` 中的 Python）启动 mock 服务、用 `npm run dev` 启动 H5。
 - 测试覆盖：同意门禁、完整 7 项报名与预约流程、政策问答卡、个人信息自助与撤回删除、离线队列与恢复、375/390/414 宽度和 150% 字体的溢出断言。
+- `tests/api-contract.spec.js` 用 Playwright request 直接验证 H5 所依赖的 mock API 形状（包括顶层 `{code,message}` 错误体、脱敏字段、预约/取消/删除）。
 - 测试过程中生成响应式截图到 `docs/screenshots/`。
 
 当前结果见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
+
+OpenAPI 文档：运行时 `/docs` / `/openapi.json`，仓库快照 [docs/openapi.json](docs/openapi.json)。
 
 ## Mock API
 

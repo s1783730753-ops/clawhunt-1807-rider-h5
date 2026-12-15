@@ -9,7 +9,8 @@
 | 4) 个人信息自助四项功能；撤回授权后清空本地缓存与会话 | `ProfileScreen`：查看、更正（PATCH）、下载 JSON、撤回并删除（DELETE + 重置 App 状态/localStorage）；另有联系人工。`flow.spec.js` 覆盖查看/更正/下载/撤回。 |
 | 5) 375 / 390 / 414 无错位；系统字体 150% 不溢出（附截图） | `responsive.spec.js` 在三宽度断言 `scrollWidth <= innerWidth`，再放大根字号 150% 重复断言；截图见 `docs/screenshots/`。 |
 | 6) 断网 10 秒后恢复，会话与进度不丢失 | `App.jsx` 监听 online/offline；离线发送的消息本地排队（`待网络恢复后发送`），恢复联网自动补发；localStorage 保留会话/消息/进度。E2E `offline message is queued and sent after reconnect` 覆盖。 |
-| 7) 关键流程 E2E 测试，一条命令全绿；附验证记录 | `cd frontend && npm run test:e2e`；记录见 `docs/VERIFICATION.md`。 |
+| 7) 关键流程 E2E 测试，一条命令全绿；附验证记录 | `cd frontend && npm run test:e2e`（5 条：完整流程、个人自助、离线恢复、响应式/150% 字体、API 契约）；记录见 `docs/VERIFICATION.md`。 |
+| 交付硬要求：OpenAPI 文档 + 契约测试 | FastAPI `/docs`、`/openapi.json`；仓库快照 `docs/openapi.json`；`tests/api-contract.spec.js`。 |
 
 ## 额外备注
 

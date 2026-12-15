@@ -15,8 +15,10 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Optional
 from uuid import uuid4
 
-from fastapi import Body, FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 APP_TZ = timezone(timedelta(hours=8))
@@ -131,6 +133,30 @@ app.add_middleware(
 SESSIONS: dict[str, dict[str, Any]] = {}
 
 
+def _error_payload(exc: HTTPException) -> dict[str, str]:
+    detail = exc.detail
+    if isinstance(detail, dict):
+        return {
+            "code": str(detail.get("code", "HTTP_ERROR")),
+            "message": str(detail.get("message", "")),
+        }
+    return {"code": "HTTP_ERROR", "message": str(detail)}
+
+
+@app.exception_handler(HTTPException)
+async def http_exception_handler(_: Request, exc: HTTPException) -> JSONResponse:
+    # The shared contract uses a top-level {code, message} error body.
+    return JSONResponse(status_code=exc.status_code, content=_error_payload(exc))
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(_: Request, exc: RequestValidationError) -> JSONResponse:
+    return JSONResponse(
+        status_code=422,
+        content={"code": "VALIDATION_ERROR", "message": "请求参数校验失败"},
+    )
+
+
 class SessionCreate(BaseModel):
     source_channel: Optional[str] = None
 
@@ -201,9 +227,8 @@ def clean(value: str) -> str:
 def mask_name(name: str) -> str:
     if not name:
         return ""
-    if len(name) == 1:
-        return name + "*"
-    return name[0] + "*" * (len(name) - 1)
+    # Shared contract example: 王** (never reveal more than the first character).
+    return name[0] + "**"
 
 
 def mask_phone(phone: str) -> str:

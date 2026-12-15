@@ -5,8 +5,10 @@ Base URL: `http://localhost:8000/api/v1`（Vite dev server / Nginx 均把 `/api`
 所有需要会话的请求使用请求头 `X-Session-Id: <session_id>`。请求和响应均为 JSON。错误体：
 
 ```json
-{ "detail": { "code": "SESSION_NOT_FOUND", "message": "会话不存在或已过期" } }
+{ "code": "SESSION_NOT_FOUND", "message": "会话不存在或已过期" }
 ```
+
+FastAPI 运行时同时提供 Swagger UI（`/docs`）与完整 OpenAPI（`/openapi.json`）；仓库内快照见 [openapi.json](openapi.json)。
 
 ## Create a session
 

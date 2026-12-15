@@ -65,7 +65,7 @@ test('profile view, edit, export and withdraw/delete', async ({ page }) => {
 
   await page.getByRole('button', { name: '我的信息' }).click()
   await expect(page.getByRole('heading', { name: '我的信息' })).toBeVisible()
-  await expect(page.getByText('李*')).toBeVisible()
+  await expect(page.getByText('李**')).toBeVisible()
   await expect(page.getByText('139****5678')).toBeVisible()
 
   await page.getByRole('button', { name: '更正我的信息' }).click()
